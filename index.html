@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux Vizsga Trainer – Quiz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Linux Vizsga Trainer főoldal">
+      <span class="brand-mark">λ</span>
+      <span><strong>Linux Vizsga Trainer</strong><small>910 kérdés · 13 téma · magyarázatok</small></span>
+    </a>
+    <nav class="nav">
+      <a class="active" href="index.html">Quiz</a>
+      <a href="olvasas.html">Olvasás</a>
+      <a href="README.md">README</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Témaválasztó">
+      <div class="panel sticky">
+        <div class="panel-head">
+          <h2>Témák</h2>
+          <span id="selectedCount" class="pill">0 kiválasztva</span>
+        </div>
+        <div class="quick-row">
+          <button id="selectAll" class="ghost" type="button">Mind</button>
+          <button id="clearAll" class="ghost" type="button">Törlés</button>
+          <button id="coreSet" class="ghost" type="button">80/20</button>
+        </div>
+        <div id="topicList" class="topic-list"></div>
+        <div class="settings">
+          <label>Kérdésszám
+            <select id="questionLimit">
+              <option value="all">Összes kiválasztott</option>
+              <option value="20">20 gyors kör</option>
+              <option value="50" selected>50 vizsgakör</option>
+              <option value="100">100 maraton</option>
+            </select>
+          </label>
+          <label>Mód
+            <select id="modeSelect">
+              <option value="learn" selected>Tanuló mód: azonnali visszajelzés</option>
+              <option value="exam">Vizsga mód: eredmény a végén</option>
+            </select>
+          </label>
+          <label class="checkline"><input id="shuffleToggle" type="checkbox" checked> Kérdések keverése</label>
+          <label class="checkline"><input id="weakOnly" type="checkbox"> Csak hibás/kihagyott kérdések</label>
+        </div>
+        <button id="startBtn" class="primary wide" type="button">Quiz indítása</button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">Elméleti vizsga gyakorlás</p>
+          <h1>Quizlet-szerű, de vizsgára élezett Linux gyakorló</h1>
+          <p>Bal oldalt pipáld ki az 1–13 témákat. A rendszer csak azokból kérdez, 4 válasszal, részletes magyarázattal, csapdakérdésekkel és ismételt átfogalmazással.</p>
+          <div class="hero-actions">
+            <button id="heroStart" class="primary" type="button">Indítás kiválasztott témákkal</button>
+            <a class="secondary" href="olvasas.html">Olvasás mód megnyitása</a>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div><strong id="totalQuestions">910</strong><span>kérdés</span></div>
+          <div><strong>13</strong><span>téma</span></div>
+          <div><strong>4</strong><span>válasz</span></div>
+          <div><strong>∞</strong><span>ismétlés</span></div>
+        </div>
+      </section>
+
+      <section id="quizArea" class="quiz-area card hidden" aria-live="polite">
+        <div class="quiz-top">
+          <div>
+            <span id="topicBadge" class="pill">Téma</span>
+            <span id="typeBadge" class="pill muted">Típus</span>
+          </div>
+          <div class="scorebar">
+            <span id="progressText">0/0</span>
+            <span id="scoreText">0 jó</span>
+            <span id="timerText">00:00</span>
+          </div>
+        </div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <h2 id="questionText" class="question">Kérdés</h2>
+        <div id="answers" class="answers"></div>
+        <details id="explainBox" class="explain">
+          <summary>Magyarázat lenyitása</summary>
+          <p id="explainText"></p>
+        </details>
+        <div class="quiz-actions">
+          <button id="prevBtn" class="secondary" type="button">← Előző</button>
+          <button id="markBtn" class="ghost" type="button">Megjelölöm ismétlésre</button>
+          <button id="nextBtn" class="primary" type="button">Következő →</button>
+        </div>
+      </section>
+
+      <section id="finishArea" class="card hidden">
+        <p class="eyebrow">Eredmény</p>
+        <h2 id="finishTitle">Kész</h2>
+        <p id="finishText"></p>
+        <div class="finish-grid">
+          <div><strong id="finalScore">0%</strong><span>pontosság</span></div>
+          <div><strong id="finalCorrect">0</strong><span>helyes</span></div>
+          <div><strong id="finalWrong">0</strong><span>hibás/kihagyott</span></div>
+        </div>
+        <div class="hero-actions">
+          <button id="retryWrong" class="primary" type="button">Hibásak újra</button>
+          <button id="restartSame" class="secondary" type="button">Ugyanez újra</button>
+          <button id="resetStats" class="ghost" type="button">Hibás lista törlése</button>
+        </div>
+        <div id="missedList" class="missed-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">Statikus HTML/CSS/JS projekt · GitHub Pages kompatibilis · Nincs backend</footer>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

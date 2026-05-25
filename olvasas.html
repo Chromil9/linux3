@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux Vizsga Trainer – Olvasás</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">λ</span>
+      <span><strong>Linux Vizsga Trainer</strong><small>olvasási jegyzet · 13 téma</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Quiz</a>
+      <a class="active" href="olvasas.html">Olvasás</a>
+      <a href="README.md">README</a>
+    </nav>
+  </header>
+
+  <main class="reading-layout">
+    <aside class="toc panel sticky">
+      <h2>Tartalom</h2>
+      <input id="readSearch" class="search" type="search" placeholder="Keresés a jegyzetben...">
+      <div id="tocList" class="toc-list"></div>
+    </aside>
+    <section class="reader">
+      <article class="newspaper card intro-article">
+        <p class="eyebrow">Olvasás mód</p>
+        <h1>Linux programozás – vizsgára rendezett jegyzet</h1>
+        <p>Ez az oldal a quiz elméleti párja. A témák újságszerűen, rövid blokkokkal, kulcsszavakkal és vizuális ábrákkal jelennek meg. A lényeg: gyorsan érthető, majd a Quiz oldalon azonnal gyakorolható.</p>
+      </article>
+      <div id="articleList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Olvasd el a témát, majd menj vissza a Quiz oldalra és pipáld be csak azt a fejezetet.</footer>
+  <script src="js/data.js"></script>
+  <script src="js/reading.js"></script>
+</body>
+</html>
